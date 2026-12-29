@@ -8,7 +8,7 @@ a,summary{color:var(--blue);font-weight:650;cursor:pointer}a{text-underline-offs
 @media print{.banner,nav .row,.help,.setup,button,details,footer{display:none}.grid{display:flex;flex-direction:column;gap:0}.grid>*{width:100%}main{margin:0;width:100%}section{padding:8px;margin:0;border:none;box-shadow:none}.metrics div{display:inline-block;margin-right:12px}.metrics b{margin-left:5px}.tabs{margin:0}.tabs button[aria-pressed=true]{display:block;color:black;background:white}body{background:white}.logo{print-color-adjust:exact}li{padding-block:9px}}
 @media(max-width:820px){.setup{margin-bottom:12px}.metrics{padding:14px 18px}.metrics div{padding:3px 0}.metrics p{font-size:13px}}@media(max-width:365px){.logo{zoom:.6}nav .wa{padding:8px 6px}.sizes{grid-template-columns:repeat(2,1fr)}}@media print{.tabs button[aria-pressed=true]{color:black!important;background:white!important}.tag{color:black}}
 li .row{background:#f3f8fd;border-radius:12px;padding:10px 12px;margin-top:10px}li .row span{font-weight:650;color:#102e59}li small{display:block;font-size:12px;font-weight:400;margin-top:3px}.intro{font-weight:650;color:#103d78;margin-bottom:12px}.bath{background:#eefaf5;border-radius:12px;padding:12px;color:#155640}li p{font-size:15px}.notice{font-size:13px}ol{margin:0}.tabs button{line-height:1.25}li .row span{flex:1;min-width:128px}@media(max-width:460px){li .row{margin-left:-37px;margin-top:14px}.tabs button{padding:10px 6px}}@media print{li .row{padding:2px}li{padding-block:6px}li p{font-size:13px}.tabs button[aria-pressed=false]{display:none}}
-.timing{border-left:3px solid #0d9270;padding:4px 10px;color:#066949;font-weight:650;font-size:14px}.ph input{width:145px;max-width:100%;font-size:16px}.ph output{margin:0}.ph{flex-wrap:wrap}li h3{font-size:18px}li label{margin:8px 0 0}.tabs button{min-height:46px}@media(max-width:460px){li .row.ph{margin:8px 0 0}}@media print{li input,li label{display:none}li h3{font-size:15px}.timing{font-size:12px}}</style>
+.timing{border-left:3px solid #0d9270;padding:4px 10px;color:#066949;font-weight:650;font-size:14px}li h3{font-size:18px}li label{margin:8px 0 0}.tabs button{min-height:46px}@media(max-width:460px){}@media print{li input,li label{display:none}li h3{font-size:15px}.timing{font-size:12px}}</style>
 <header><nav><div class="logo" role="img" aria-label="LimpMix Pitanga"></div><div class="row"><button onclick="print()">Imprimir guia</button><a class="wa" href="https://wa.me/5542988859972"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21l1.4-5A9.5 9.5 0 1 1 8 20Z"/><path d="M8 7q-2 6 8 10l2-3-4-1-1 1-3-3 1-1-2-3Z" fill="white" stroke="none"/></svg>WhatsApp <span class="number">(42) 9 8885-9972</span></a></div></nav></header>
 <div class="banner"><div class="hero"><div class="eyebrow">LIMPMIX PITANGA • GUIA PRÁTICO</div><h1>Manual de piscinas</h1><p>Informe o volume e escolha entre recuperar a água verde ou manter a piscina limpa.</p>
 <svg class="art" viewBox="0 0 400 245" aria-hidden="true"><defs><linearGradient id="water" x2=".3" y2="1"><stop stop-color="#00aee6"/><stop offset="1" stop-color="#52f5ef"/></linearGradient><pattern id="tile" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M0 26V0H26" stroke="#fff" opacity=".4" fill="none"/></pattern></defs>
@@ -17,45 +17,41 @@ li .row{background:#f3f8fd;border-radius:12px;padding:10px 12px;margin-top:10px}
 <g transform="translate(237 102) rotate(-12) scale(1 .6)" stroke-width="22"><circle cy="10" r="37" stroke="#007cb6" opacity=".45"/><circle r="37" stroke="white"/><circle r="37" stroke="#ff704b" stroke-dasharray="29 29" stroke-linecap="butt"/></g><path d="M46 51h16m-8-8v16m267 86h18m-9-9v18M282 38h12m-6-6v12M148 143h12m-6-6v12" stroke="#fff" stroke-width="4"/></g></svg></div></div>
 <main><noscript>Ative o JavaScript para calcular as doses.</noscript><div class="grid"><aside><section class="setup"><h2>Sua piscina</h2><label for="vol">Volume de água</label><div class="liters"><input id="vol" inputmode="numeric" value="25.000" autocomplete="off"><span>litros</span></div><p id="err" role="alert"></p><div class="sizes" id="sizes"></div><p>Escolha um tamanho ou digite os litros acima. Medidas aproximadas. Confira a capacidade real antes de dosar.</p>
 <details><summary>Não sei quantos litros tem</summary><p>Para piscinas retangulares, use as medidas internas e a profundidade média da água. Bancos e degraus reduzem o volume.</p><form id="estimate"><label>Comprimento (m)<input required inputmode="decimal" placeholder="6"></label><label>Largura (m)<input required inputmode="decimal" placeholder="3"></label><label>Profundidade média (m)<input required inputmode="decimal" placeholder="1,40"></label><button class="primary">Usar volume estimado</button><output id="feedback"></output></form></details>
-<details><summary>Calcular com outro rótulo</summary><p>Use somente a dose indicada para o resultado do seu teste. Este cálculo é independente do guia.</p><label for="dose">Dose por 1.000 L</label><div class="row"><input id="dose" inputmode="decimal" placeholder="Dose"><select id="unit" aria-label="Unidade"><option>g</option><option>mL</option></select></div><output id="custom" aria-live="polite"></output></details></section>
+</section>
 <section class="metrics"><h3>Dicas importantes</h3><div>Alcalinidade total <b>80 a 120 ppm</b></div><div>pH <b>7,2 a 7,6</b></div><div>Cloro livre <b>1 a 3 ppm</b></div><p>Referências da Hidroall para piscinas residenciais. Confira as indicações do seu produto.</p></section></aside>
 <section><div class="row"><h2>Seu passo a passo</h2><span id="total" class="tag" aria-live="polite"></span></div><div class="tabs"><button id="green" aria-pressed="false">Recuperar piscina verde</button><button id="daily" aria-pressed="true">Manutenção econômica</button></div>
 <div id="guide" hidden>
 <p class="intro" id="intro"></p>
-<div class="notice">Use as quantidades abaixo somente se a dose do rótulo corresponder à indicada para sua água. <strong>Aplique um produto de cada vez. Nunca misture produtos.</strong> Para os tempos de espera, siga sempre o fabricante.</div>
+<div class="notice">Quantidades do manual LimpMix calculadas para o volume informado. Confira o teste da água e o rótulo antes de aplicar. <strong>Nunca misture produtos.</strong></div>
 <ol id="recovery" hidden>
 <li><h3>Subir o pH</h3>
-<p>Meça o pH primeiro. <strong>Se estiver em 7,2 ou mais, não use elevador.</strong> Abaixo de 7,2, confira a dose na tabela do produto para o seu teste.</p>
-<p class="row"><span>Elevador de pH em pó<small>Exemplo do manual · 1 kg para 25.000 L<br>Use esta proporção só se o rótulo indicar 40 g por 1.000 L para o pH medido.</small></span><b data-d="40" data-u="g"></b></p>
-<p>Aplique diretamente na água apenas se o rótulo permitir. Ligue a bomba para misturar e meça novamente no prazo indicado pelo fabricante.</p>
-<p class="timing">Referência da loja · Cerca de 20 minutos de circulação</p>
-<details><summary>O rótulo indica outra dose de elevador?</summary>
-<label for="phRate">Dose para o pH medido (g por 1.000 L)</label>
-<div class="row ph"><input type="text" inputmode="decimal" placeholder="Digite a dose" id="phRate"><output id="phAmount" aria-live="polite"></output></div>
-<p>Use esse resultado no lugar do exemplo acima.</p></details></li>
+<p class="row"><span>Elevador de pH<small>Referência do manual para sua piscina</small></span><b data-d="40" data-u="g"></b></p>
+<p><strong>Só use se o pH estiver abaixo de 7,2</strong> e se o rótulo confirmar essa quantidade para o pH medido.</p>
+<p>Aplique conforme o rótulo, ligue a bomba e deixe a água circular por cerca de <strong>20 minutos</strong>.</p>
+</li>
 <li><h3>Aplique o sulfato de alumínio</h3>
-<p class="row"><span>Sulfato de alumínio<small>Para rótulo de 40 g por 1.000 L</small></span><b data-d="40" data-u="g"></b></p>
-<p>Prepare e aplique o sulfato conforme o rótulo. Confira se ele exige barrilha em separado. Deixe a bomba ligada por alguns minutos para misturar. Depois, desligue e aguarde a sujeira descer para o fundo.</p>
-<p class="timing">Referência da loja · 24 a 48 horas de repouso</p></li>
+<p class="row"><span>Sulfato de alumínio</span><b data-d="40" data-u="g"></b></p>
+<p>Aplique o sulfato conforme o rótulo. Deixe a bomba ligada por alguns minutos, depois desligue e aguarde a sujeira descer para o fundo.</p>
+<p class="timing">Deixe em repouso por 24 a 48 horas.</p></li>
 <li><h3>Aspire a sujeira do fundo</h3><p>Desligue a bomba. Selecione <strong>Drenar</strong> ou <strong>Esgotar</strong>. Ligue a bomba, aspire devagar e complete o nível da água.</p></li>
 <li><h3>Faça a cloração final</h3>
-<p class="row"><span>Cloro granulado por aplicação<small>Para rótulo de 6 g por 1.000 L</small></span><b data-d="6" data-u="g"></b></p>
+<p class="row"><span>Cloro granulado por aplicação</span><b data-d="6" data-u="g"></b></p>
 <p>Confira o pH e o cloro livre. Se o teste indicar necessidade, aplique o cloro, ligue a bomba e deixe a água circular conforme o rótulo.</p></li></ol>
 <ol id="routine">
 <li><h3>Cloro semanal</h3>
-<p class="row"><span>Cloro granulado por aplicação<small>Para rótulo de 6 g por 1.000 L</small></span><b data-d="6" data-u="g"></b></p>
+<p class="row"><span>Cloro granulado por aplicação</span><b data-d="6" data-u="g"></b></p>
 <p>Teste o cloro livre diariamente. Aplique somente quando necessário.</p>
-<p class="timing">Rotina da loja · 2 vezes por semana, se o teste e o rótulo indicarem</p></li>
-<li><h3>Filtragem da água</h3><p>Ligue a bomba no modo <strong>Filtrar</strong>. Confira se o tempo e a frequência abaixo atendem ao volume da piscina e à vazão do filtro. Siga o manual do equipamento.</p>
-<p class="timing">Opções da loja · 1 hora todos os dias ou 2 horas a cada dois dias, se o equipamento permitir</p></li>
+<p class="timing">2 vezes por semana, se o teste e o rótulo indicarem.</p></li>
+<li><h3>Filtragem da água</h3><p>Ligue a bomba no modo <strong>Filtrar</strong>. Respeite o tempo mínimo do seu equipamento.</p>
+<p class="timing">1 hora por dia ou 2 horas a cada dois dias, se o filtro permitir.</p></li>
 <li><h3>Controle de algas e clarificação</h3>
 <p>Alterne os produtos a cada semana, conforme a necessidade da água.</p>
-<p class="row"><span>Semana 1 · Algicida de manutenção<small>Para prevenir algas • Rótulo de 4 mL por 1.000 L</small></span><b data-d="4"></b></p>
-<p class="row"><span>Semana 2 · Clarificante<small>Para água turva • Rótulo de 4 mL por 1.000 L</small></span><b data-d="4"></b></p></li>
+<p class="row"><span>Semana 1 · Algicida de manutenção<small>Para prevenir algas</small></span><b data-d="4"></b></p>
+<p class="row"><span>Semana 2 · Clarificante<small>Para água turva</small></span><b data-d="4"></b></p></li>
 </ol>
 <p class="bath"><strong>Antes do banho</strong> · Respeite o prazo de cada produto. Só entre com a água límpida, o fundo visível e os testes dentro das faixas indicadas.</p>
-<details><summary>Meu rótulo indica outra quantidade</summary><p>Em “Sua piscina”, abra “Calcular com outro rótulo”. Digite a dose por 1.000 L e selecione g ou mL. Use esse resultado no lugar do exemplo acima.</p><p><a href="https://www.hidroall.com/tratamento">Cuidados com a água • Hidroall ↗</a> · <a href="https://hidroazul.com.br/wp-content/uploads/2024/08/Manual-Tecnico-Hidroazul.pdf#page=12">Decantação • Hidroazul ↗</a></p></details></div></section></div>
-<div class="help"><span class="people" aria-hidden="true"></span><div><h3>Ficou com alguma dúvida?</h3><p>Envie uma foto do rótulo e os resultados dos testes para a equipe da LimpMix Pitanga.</p></div><a class="wa">Falar com a LimpMix ↗</a></div><footer>LimpMix Pitanga · PR &nbsp; • &nbsp; <a href="https://www.hidroall.com/tratamento">Guia do fabricante</a> &nbsp; • &nbsp; <a href="https://limpmixpitanga.github.io/Catalogo_LimpMix_Pitanga_2027/">Catálogo</a></footer></main>
+</div></section></div>
+<div class="help"><span class="people" aria-hidden="true"></span><div><h3>Ficou com alguma dúvida?</h3><p>Fale com a equipe da LimpMix Pitanga pelo WhatsApp.</p></div><a class="wa">Falar com a LimpMix ↗</a></div><footer>LimpMix Pitanga · PR &nbsp; • &nbsp; <a href="https://www.hidroall.com/tratamento">Guia do fabricante</a> &nbsp; • &nbsp; <a href="https://limpmixpitanga.github.io/Catalogo_LimpMix_Pitanga_2027/">Catálogo</a></footer></main>
 <script>
 const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('pt-BR',{maximumFractionDigits:6}),v=$('vol'),dec=s=>/^\d+([.,]\d{1,3})?$/.test(s.trim())?Number(s.replace(',','.')):0;
 let algae=false;
@@ -71,11 +67,9 @@ $('recovery').hidden=!algae;$('routine').hidden=algae;
 $('intro').textContent=algae?'Suspenda o banho. Se houver algas, faça o tratamento de choque indicado antes de decantar. O sulfato não elimina algas.':'Com a água limpa, mantenha estes três cuidados.';
 $('green').setAttribute('aria-pressed',algae);$('daily').setAttribute('aria-pressed',!algae);
 for(let a of document.querySelectorAll('.wa'))a.href='https://wa.me/5542988859972?text='+encodeURIComponent('Olá, LimpMix! Preciso de ajuda com '+(algae?'água verde':'a manutenção')+' na minha piscina'+(n?' de '+fmt(n)+' litros':'')+'.');
-let ph=dec($('phRate').value), grams=n*ph/1000;
-$('phAmount').textContent=!n||!$('phRate').value?'':ph>0&&ph<=1000?(grams>=1000?fmt(grams/1000)+' kg':fmt(grams)+' g'):'Confira a dose';
-let d=dec($('dose').value);$('custom').textContent=!n||!$('dose').value?'':d>0&&d<1000000?fmt(n*d/1000)+' '+$('unit').value+' para '+fmt(n)+' L':'Verifique a dose do rótulo.';
+
 }
 $('green').onclick=()=>{algae=true;update()};$('daily').onclick=()=>{algae=false;update()};
-$('phRate').oninput=v.oninput=$('dose').oninput=$('unit').onchange=update;v.onblur=()=>{if(liters())v.value=fmt(liters())};v.onfocus=()=>{if(liters()){v.value=String(liters());v.select()}};
+v.oninput=update;v.onblur=()=>{if(liters())v.value=fmt(liters())};v.onfocus=()=>{if(liters()){v.value=String(liters());v.select()}};
 $('estimate').onsubmit=e=>{e.preventDefault();let n=Math.round([...e.target.querySelectorAll('input')].reduce((p,i)=>p*dec(i.value),1000));if(!n||n>1000000){v.value='';update();$('feedback').textContent='Confira as três medidas em metros.';return}v.value=fmt(n);update();$('feedback').textContent='Estimativa aplicada: '+fmt(n)+' L.'};update()
 </script></html>
