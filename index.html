@@ -18,35 +18,38 @@ li .row{background:#f3f8fd;border-radius:12px;padding:10px 12px;margin-top:10px}
 <main><noscript>Ative o JavaScript para calcular as doses.</noscript><div class="grid"><aside><section class="setup"><h2>Sua piscina</h2><label for="vol">Volume de água</label><div class="liters"><input id="vol" inputmode="numeric" value="25.000" autocomplete="off"><span>litros</span></div><p id="err" role="alert"></p><div class="sizes" id="sizes"></div><p>Escolha um tamanho ou digite os litros acima. Medidas aproximadas. Confira a capacidade real antes de dosar.</p>
 <details><summary>Não sei quantos litros tem</summary><p>Para piscinas retangulares, use as medidas internas e a profundidade média da água. Bancos e degraus reduzem o volume.</p><form id="estimate"><label>Comprimento (m)<input required inputmode="decimal" placeholder="6"></label><label>Largura (m)<input required inputmode="decimal" placeholder="3"></label><label>Profundidade média (m)<input required inputmode="decimal" placeholder="1,40"></label><button class="primary">Usar volume estimado</button><output id="feedback"></output></form></details>
 <details><summary>Calcular com outro rótulo</summary><p>Use somente a dose indicada para o resultado do seu teste. Este cálculo é independente do guia.</p><label for="dose">Dose por 1.000 L</label><div class="row"><input id="dose" inputmode="decimal" placeholder="Dose"><select id="unit" aria-label="Unidade"><option>g</option><option>mL</option></select></div><output id="custom" aria-live="polite"></output></details></section>
-<section class="metrics"><h3>Teste da água</h3><div>Alcalinidade total <b>80 a 120 ppm</b></div><div>pH <b>7,2 a 7,6</b></div><div>Cloro livre <b>1 a 3 ppm</b></div><p>Referências da Hidroall para piscinas residenciais. Confira as indicações do seu produto.</p></section></aside>
+<section class="metrics"><h3>Dicas importantes</h3><div>Alcalinidade total <b>80 a 120 ppm</b></div><div>pH <b>7,2 a 7,6</b></div><div>Cloro livre <b>1 a 3 ppm</b></div><p>Referências da Hidroall para piscinas residenciais. Confira as indicações do seu produto.</p></section></aside>
 <section><div class="row"><h2>Seu passo a passo</h2><span id="total" class="tag" aria-live="polite"></span></div><div class="tabs"><button id="green" aria-pressed="false">Recuperar piscina verde</button><button id="daily" aria-pressed="true">Manutenção econômica</button></div>
 <div id="guide" hidden>
 <p class="intro" id="intro"></p>
-<div class="notice">Use as quantidades abaixo somente se a dose do rótulo corresponder à indicada para sua água. <strong>Nunca misture produtos.</strong> Para os tempos de espera, siga sempre o fabricante.</div>
+<div class="notice">Use as quantidades abaixo somente se a dose do rótulo corresponder à indicada para sua água. <strong>Aplique um produto de cada vez. Nunca misture produtos.</strong> Para os tempos de espera, siga sempre o fabricante.</div>
 <ol id="recovery" hidden>
-<li><h3>Ajuste o pH</h3>
-<p>Meça a alcalinidade e o pH. Se o pH estiver abaixo de <strong>7,2</strong>, consulte a tabela do elevador.</p>
-<label for="phRate">Dose indicada para o seu teste (g por 1.000 L)</label>
+<li><h3>Subir o pH</h3>
+<p>Meça o pH primeiro. <strong>Se estiver em 7,2 ou mais, não use elevador.</strong> Abaixo de 7,2, confira a dose na tabela do produto para o seu teste.</p>
+<p class="row"><span>Elevador de pH em pó<small>Exemplo do manual · 1 kg para 25.000 L<br>Use esta proporção só se o rótulo indicar 40 g por 1.000 L para o pH medido.</small></span><b data-d="40" data-u="g"></b></p>
+<p>Aplique diretamente na água apenas se o rótulo permitir. Ligue a bomba para misturar e meça novamente no prazo indicado pelo fabricante.</p>
+<p class="timing">Referência da loja · Cerca de 20 minutos de circulação</p>
+<details><summary>O rótulo indica outra dose de elevador?</summary>
+<label for="phRate">Dose para o pH medido (g por 1.000 L)</label>
 <div class="row ph"><input type="text" inputmode="decimal" placeholder="Digite a dose" id="phRate"><output id="phAmount" aria-live="polite"></output></div>
-<p>Após a correção, deixe a água circular e meça novamente no prazo do rótulo.</p>
-<p class="timing">Referência da loja · 20 minutos de circulação</p></li>
+<p>Use esse resultado no lugar do exemplo acima.</p></details></li>
 <li><h3>Aplique o sulfato de alumínio</h3>
 <p class="row"><span>Sulfato de alumínio<small>Para rótulo de 40 g por 1.000 L</small></span><b data-d="40" data-u="g"></b></p>
-<p>Siga o preparo do rótulo e confira se exige barrilha em separado. Circule a água, desligue a bomba e espere a sujeira assentar no fundo.</p>
+<p>Prepare e aplique o sulfato conforme o rótulo. Confira se ele exige barrilha em separado. Deixe a bomba ligada por alguns minutos para misturar. Depois, desligue e aguarde a sujeira descer para o fundo.</p>
 <p class="timing">Referência da loja · 24 a 48 horas de repouso</p></li>
 <li><h3>Aspire a sujeira do fundo</h3><p>Desligue a bomba. Selecione <strong>Drenar</strong> ou <strong>Esgotar</strong>. Ligue a bomba, aspire devagar e complete o nível da água.</p></li>
 <li><h3>Faça a cloração final</h3>
 <p class="row"><span>Cloro granulado por aplicação<small>Para rótulo de 6 g por 1.000 L</small></span><b data-d="6" data-u="g"></b></p>
-<p>Confira o pH e o cloro livre. Se o teste indicar necessidade, aplique o cloro e deixe a água circular conforme o rótulo.</p></li></ol>
+<p>Confira o pH e o cloro livre. Se o teste indicar necessidade, aplique o cloro, ligue a bomba e deixe a água circular conforme o rótulo.</p></li></ol>
 <ol id="routine">
 <li><h3>Cloro semanal</h3>
 <p class="row"><span>Cloro granulado por aplicação<small>Para rótulo de 6 g por 1.000 L</small></span><b data-d="6" data-u="g"></b></p>
 <p>Teste o cloro livre diariamente. Aplique somente quando necessário.</p>
 <p class="timing">Rotina da loja · 2 vezes por semana, se o teste e o rótulo indicarem</p></li>
-<li><h3>Filtragem da água</h3><p>Ligue a bomba no modo <strong>Filtrar</strong> todos os dias. Confira no manual do filtro quanto tempo ele precisa para o volume da sua piscina.</p>
-<p class="timing">Referência da loja · 1 hora por dia, se suficiente para seu filtro</p></li>
+<li><h3>Filtragem da água</h3><p>Ligue a bomba no modo <strong>Filtrar</strong>. Confira se o tempo e a frequência abaixo atendem ao volume da piscina e à vazão do filtro. Siga o manual do equipamento.</p>
+<p class="timing">Opções da loja · 1 hora todos os dias ou 2 horas a cada dois dias, se o equipamento permitir</p></li>
 <li><h3>Controle de algas e clarificação</h3>
-<p>Alterne os cuidados a cada semana. Só use o produto se houver necessidade.</p>
+<p>Alterne os produtos a cada semana, conforme a necessidade da água.</p>
 <p class="row"><span>Semana 1 · Algicida de manutenção<small>Para prevenir algas • Rótulo de 4 mL por 1.000 L</small></span><b data-d="4"></b></p>
 <p class="row"><span>Semana 2 · Clarificante<small>Para água turva • Rótulo de 4 mL por 1.000 L</small></span><b data-d="4"></b></p></li>
 </ol>
